@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #334155; /* slate-700 */
+  /* 하늘색 그라데이션: 스카이 → 아이스블루 → 연한 라벤더 */
+  --bg-gradient:
+    radial-gradient(at 15% 10%, #e0f2fe 0px, transparent 55%),
+    radial-gradient(at 90% 20%, #e0e7ff 0px, transparent 50%),
+    radial-gradient(at 50% 100%, #dff7fb 0px, transparent 60%),
+    linear-gradient(160deg, #f8fcff 0%, #f0f9ff 50%, #f7fbff 100%);
 }
 
 @theme inline {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-nunito), var(--font-gowun), ui-rounded, system-ui,
+    sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #f1f5f9; /* slate-100 */
+    --bg-gradient:
+      radial-gradient(at 15% 10%, #0c3a5c 0px, transparent 55%),
+      radial-gradient(at 90% 20%, #1e2a5a 0px, transparent 50%),
+      radial-gradient(at 50% 100%, #0b4450 0px, transparent 60%),
+      linear-gradient(160deg, #0a1424 0%, #0c1a2e 50%, #0a1626 100%);
   }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* 배경을 화면에 고정 (iOS에서 background-attachment: fixed가 동작하지 않아 가상 요소 사용) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-gradient);
 }

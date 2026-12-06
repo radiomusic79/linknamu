@@ -13,9 +13,9 @@ export type LinkItem = {
 };
 
 export const profile: Profile = {
-  name: "김개발",
-  bio: "세계 최강 개발자",
-  imageUrl: "/profile-placeholder.svg",
+  name: "최개발",
+  bio: "늙깍이 개발자 | AI 따라가기 어렵네",
+  imageUrl: "https://placehold.co/150x150/bae6fd/0c4a6e",
 };
 
 export const links: LinkItem[] = [
